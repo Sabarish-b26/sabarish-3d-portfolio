@@ -70,3 +70,15 @@ npm test
 # Run cross-browser E2E & animation verification (Playwright)
 npm run test:e2e
 ```
+
+## Continuous Integration
+
+Pushes and pull requests targeting `main` run `.github/workflows/ci.yml` on `ubuntu-latest` with Node.js 24:
+
+1. `npm ci`
+2. `npm run lint` (ESLint)
+3. `npm run typecheck` (TypeScript project references)
+4. `npm test` (Vitest unit and component tests)
+5. `npm run build` (production Vite bundle)
+
+Playwright E2E tests (`npm run test:e2e`) remain manual because `playwright.config.ts` targets local `chrome` and `msedge` channels with SwiftShader WebGL flags.
